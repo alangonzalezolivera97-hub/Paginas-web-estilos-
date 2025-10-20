@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Plantilla CV - Editable</title>
+  <meta name="description" content="Plantilla de curriculum vitae editable — reemplaza los datos por los del cliente.">
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0b6ff2;
+      --accent-2:#f59e0b;
+      --maxw:900px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:20px}
+    .cv-card{background:var(--card);border-radius:12px;display:grid;grid-template-columns:280px 1fr;gap:22px;padding:22px;box-shadow:0 8px 24px rgba(15,23,42,0.06)}
+    .left{padding:10px}
+    .photo{width:100%;height:220px;border-radius:8px;background:linear-gradient(180deg,#e6eefc,#dff1ff);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+    .name{font-size:22px;font-weight:800;margin-top:12px}
+    .role{color:var(--muted);font-size:14px;margin-top:6px}
+    .contact, .skills, .langs{margin-top:16px}
+    .section-title{font-weight:700;color:var(--accent);font-size:13px;margin-bottom:8px}
+    .small{font-size:13px;color:var(--muted)}
+    .skill-badge{display:inline-block;background:#f1f5f9;border-radius:999px;padding:6px 10px;margin:4px 4px 0 0;font-size:13px}
+    .right{padding:6px 10px}
+    .summary{background:#fbfdff;padding:12px;border-radius:8px;border:1px solid rgba(11,111,242,0.06)}
+    .section{margin-top:18px}
+    .job{margin-bottom:12px}
+    .job h4{margin:0;font-size:15px}
+    .job .meta{font-size:13px;color:var(--muted)}
+    .edu{margin-bottom:10px}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .project{background:#fafbff;padding:10px;border-radius:8px;border:1px solid rgba(11,111,242,0.04)}
+    .controls{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+    button{background:var(--accent);color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+    button.secondary{background:#eef2ff;color:var(--accent);font-weight:700;border:1px solid rgba(11,111,242,0.08)}
+    .editable{outline:2px dashed transparent;padding:2px;border-radius:4px}
+    .editable:focus{outline:2px dashed rgba(11,111,242,0.45);background:#fff}
+    footer{max-width:var(--maxw);margin:10px auto;text-align:center;color:var(--muted);font-size:13px}
+    @media (max-width:880px){
+      .cv-card{grid-template-columns:1fr; padding:16px}
+      .photo{height:180px}
+      .projects{grid-template-columns:1fr}
+      .controls{justify-content:space-between}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="controls" aria-hidden="true">
+      <button id="downloadHtml">Descargar HTML</button>
+      <button class="secondary" id="printBtn">Imprimir / Guardar PDF</button>
+    </div>
+
+    <!-- CV Card -->
+    <article class="cv-card" id="cvRoot">
+      <!-- Left column -->
+      <aside class="left" aria-label="Columna izquierda">
+        <div class="photo editable" contenteditable="true" aria-label="Foto / espacio para logo">
+          Foto / Logo
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="name editable" contenteditable="true">Nombre Apellido</div>
+          <div class="role editable" contenteditable="true">Puesto / Profesión — Ej: Desarrollador Web</div>
+        </div>
+
+        <div class="contact">
+          <div class="section-title">Contacto</div>
+          <div class="small editable" contenteditable="true">Tel: +598 9XX XXX XXX</div>
+          <div class="small editable" contenteditable="true">Email: nombre@ejemplo.com</div>
+          <div class="small editable" contenteditable="true">Web: ejemplo.com</div>
+          <div class="small editable" contenteditable="true">Dirección: Ciudad, País</div>
+        </div>
+
+        <div class="skills">
+          <div class="section-title">Habilidades</div>
+          <div>
+            <span class="skill-badge editable" contenteditable="true">HTML</span>
+            <span class="skill-badge editable" contenteditable="true">CSS</span>
+            <span class="skill-badge editable" contenteditable="true">JavaScript</span>
+            <span class="skill-badge editable" contenteditable="true">React</span>
+          </div>
+        </div>
+
+        <div class="langs">
+          <div class="section-title">Idiomas</div>
+          <div class="small editable" contenteditable="true">Español — Nativo</div>
+          <div class="small editable" contenteditable="true">Inglés — Intermedio</div>
+        </div>
+      </aside>
+
+      <!-- Right column -->
+      <div class="right">
+        <section class="section summary">
+          <div class="section-title">Resumen Profesional</div>
+          <div class="editable" contenteditable="true">
+            Profesional con X años de experiencia en [área]. Especializado en [habilidad principal]. Busco oportunidades para aplicar mis conocimientos y crecer profesionalmente.
+          </div>
+        </section>
+
+        <section id="experiencia" class="section">
+          <div class="section-title">Experiencia</div>
+
+          <article class="job">
+            <h4 contenteditable="true" class="editable">Senior Developer — Empresa Ejemplo S.A.</h4>
+            <div class="meta editable" contenteditable="true">2020 — Presente · Montevideo, Uruguay</div>
+            <div class="small editable" contenteditable="true" style="margin-top:6px">
+              - Lideré el desarrollo de aplicaciones web usando tecnologías modernas. - Coordiné equipo de 4 personas y optimicé procesos.
+            </div>
+          </article>
+
+          <article class="job">
+            <h4 contenteditable="true" class="editable">Front-end Developer — Compañía XYZ</h4>
+            <div class="meta editable" contenteditable="true">2017 — 2020 · Montevideo, Uruguay</div>
+            <div class="small editable" contenteditable="true" style="margin-top:6px">
+              - Implementé interfaces responsivas y mejoré la experiencia de usuario. - Integré APIs y mantuve la documentación técnica.
+            </div>
+          </article>
+        </section>
+
+        <section class="section">
+          <div class="section-title">Educación</div>
+          <div class="edu">
+            <div class="editable" contenteditable="true"><strong>Lic. en Ingeniería o Carrera</strong> — Universidad Ejemplo (2012 — 2016)</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">Proyectos</div>
+          <div class="projects">
+            <div class="project editable" contenteditable="true">
+              <strong>Proyecto A</strong>
+              <div class="small">Breve descripción del proyecto, tecnologías usadas y rol.</div>
+            </div>
+            <div class="project editable" contenteditable="true">
+              <strong>Proyecto B</strong>
+              <div class="small">Breve descripción del proyecto, resultados y enlace (opcional).</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">Referencias</div>
+          <div class="small editable" contenteditable="true">Referencias disponibles a pedido.</div>
+        </section>
+      </div>
+    </article>
+
+    <footer>
+      <p>Plantilla lista para vender — los campos son editables directamente en el navegador. Para guardar, usá "Descargar HTML" o "Imprimir / Guardar PDF".</p>
+    </footer>
+  </div>
+
+  <script>
+    // Download current page as HTML (simple exporter)
+    document.getElementById('downloadHtml').addEventListener('click', function(){
+      const header = '<!doctype html>\\n<html lang=\"es\">\\n<head>\\n<meta charset=\"utf-8\"/>\\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\\n<title>Curriculum</title>\\n</head>\\n<body>';
+      const footer = '</body>\\n</html>';
+      // Clone cvRoot to avoid external controls
+      const node = document.getElementById('cvRoot').cloneNode(true);
+      // Remove contenteditable attributes to produce a clean HTML for client if desired
+      node.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+      const html = header + node.outerHTML + footer;
+      const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'curriculum_personalizado.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Print / Save as PDF
+    document.getElementById('printBtn').addEventListener('click', function(){
+      window.print();
+    });
+
+    // Small helper: allow Ctrl+S to download HTML
+    window.addEventListener('keydown', function(e){
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){
+        e.preventDefault();
+        document.getElementById('downloadHtml').click();
+      }
+    });
+
+    // Improve UX: set editable placeholders behavior
+    document.querySelectorAll('.editable').forEach(function(el){
+      el.addEventListener('focus', function(){ el.dataset.before = el.innerText; });
+      el.addEventListener('blur', function(){
+        if(!el.innerText.trim()){
+          // if user clears, put a small placeholder
+          el.innerText = el.dataset.before || ' ';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
